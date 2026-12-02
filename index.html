@@ -16989,6 +16989,93 @@ body.kyd-tab-map .kyd-my-location-toggle[aria-pressed="true"]{color:#28718e!impo
 .kyd-balance-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 12px}.kyd-balance-kicker{font-size:9px;letter-spacing:.16em;font-weight:800;color:#9a7455}.kyd-balance-round{font-size:10px;letter-spacing:.12em;color:#786b5b;border:1px solid #d9c7af;border-radius:999px;padding:5px 9px;background:#f8f0e4}.kyd-balance-heading{font-size:clamp(20px,4vw,26px)!important;line-height:1.3!important;letter-spacing:-.045em;color:#40362d;margin:0 0 7px!important}.kyd-balance-intro{margin:0 0 15px!important}.kyd-balance-stage{position:relative;padding:18px 16px 16px;border:1px solid #d8c3a7;border-radius:17px;background:linear-gradient(145deg,#fffaf1,#f1e5d3);box-shadow:0 8px 22px rgba(79,57,34,.07);overflow:hidden}.kyd-balance-stage:before{content:"?";position:absolute;right:9px;top:-28px;font:italic 130px/1 Georgia,serif;color:rgba(155,113,74,.07);pointer-events:none}.kyd-balance-label{position:relative;font-size:10px;letter-spacing:.12em;font-weight:800;color:#9a7455;text-align:center}.kyd-balance-question{position:relative;font-size:clamp(20px,4vw,25px)!important;font-weight:850!important;letter-spacing:-.045em;line-height:1.35!important;padding:13px 3px 18px!important;color:#40362d}.kyd-balance-choices{position:relative;grid-template-columns:1fr 1fr;gap:10px}.kyd-balance-choices button{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;min-height:126px;padding:14px!important;border-radius:13px!important;border:1px solid #d6c1a5!important;background:rgba(255,253,248,.9)!important;color:#493d30!important;text-align:left;font-size:14px!important;font-weight:750;line-height:1.5;transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}.kyd-balance-choices button:hover{transform:translateY(-2px);border-color:#9c7755!important;box-shadow:0 7px 16px rgba(81,58,35,.1)}.kyd-balance-choices button.chosen{background:#6d5138!important;border-color:#6d5138!important;color:#fff!important;box-shadow:0 8px 18px rgba(72,48,29,.18)}.kyd-balance-choices button:disabled{opacity:1;cursor:default}.kyd-balance-option-no{display:grid;place-items:center;width:25px;height:25px;border:1px solid #cdb89d;border-radius:50%;font:700 10px Georgia,serif;color:#896b4d;background:#f5ead9}.kyd-balance-choices button.chosen .kyd-balance-option-no{color:#fff;border-color:#d9c3a8;background:#8a6b4d}.kyd-balance-reveal{position:relative;margin-top:13px;padding:13px 14px;border:1px dashed #b89a77;border-radius:12px;background:#f7eddd;animation:kydBalancePop .28s ease both}.kyd-balance-reveal[hidden]{display:none}.kyd-balance-verdict{display:block;font-size:9px;letter-spacing:.13em;color:#987453;font-weight:800;margin-bottom:5px}.kyd-balance-reveal strong{display:block;font-size:14px;color:#4b3c2e}.kyd-balance-reveal p{font-size:13px;line-height:1.6;color:#75614b;margin:5px 0 0}.kyd-balance-actions{align-items:center;justify-content:space-between!important;margin-top:13px!important}.kyd-balance-actions button{border-radius:999px!important;background:#6d5138!important;color:#fff!important;border-color:#6d5138!important;padding:11px 17px!important}.kyd-balance-footnote{font-size:10px;color:#9a8976;line-height:1.4}.kyd-balance-choices button:focus-visible,.kyd-balance-actions button:focus-visible{outline:3px solid #b58a5f;outline-offset:3px}@keyframes kydBalancePop{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@media(max-width:480px){.kyd-balance-stage{padding:15px 12px 13px}.kyd-balance-choices{gap:7px}.kyd-balance-choices button{min-height:136px;padding:11px!important;font-size:13px!important}.kyd-balance-question{font-size:21px!important}.kyd-balance-actions{align-items:flex-start!important;flex-direction:column}.kyd-balance-footnote{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.kyd-balance-choices button,.kyd-balance-reveal{transition:none;animation:none}}
 </style>
+
+
+<!-- KYOTO AFTER DARK: global contrast and form-control accessibility pass -->
+<style id="kyd-global-contrast-system">
+:root {
+  color-scheme: light;
+  --kyd-ink:#292820; --ink:#292820;
+  --kyd-muted:#62594d; --muted:#62594d;
+  --kyd-paper:#f5f1e8; --paper:#f5f1e8;
+  --kyd-paper-light:#fbf9f4; --card:#fffdf9;
+  --kyd-line:#ded5c7; --line:#ded5c7;
+  --kyd-line-strong:#cbbda9;
+  --kyd-rust:#8b4939; --accent:#8b4939;
+  --kyd-rust-dark:#71392e; --accent-dark:#71392e;
+  --kyd-olive:#566348; --green:#566348;
+  --kyd-focus:#8b4939;
+}
+html, body { color:#292820; }
+body { background-color:#f5f1e8; }
+/* Muted copy: darken secondary text without changing the editorial palette. */
+:where(.subtitle,.muted,.text-muted,.helper-text,.hint,.description,.footnote,
+.kyd-intro-card span,.kyd-intro-footnote,.kyd-journey-section-heading p,
+.kyd-journey-home-note p,.kyd-journey-list-head,.kyd-yanko-controls span,
+.dm-header-subtitle,.dm-conversation-time,.dm-conversation-preview,
+.dm-empty p,.kyd-balance-footnote,.fortune-detail,.fortune-footer) {
+  color:#62594d;
+}
+/* Common light cards and panels retain dark readable text. */
+:where(.card,.panel,.modal,.drawer,.profile-card,.review-card,.journey-card,
+.kyd-intro-card,.kyd-journey-panel,.kyd-journey-recent,.kyd-journey-visits,
+.dm-drawer,.dm-drawer-content,.dm-inbox,.dm-empty) {
+  color:#292820;
+}
+:where(.card,.panel,.modal,.drawer,.profile-card,.review-card,.journey-card,
+.kyd-journey-panel,.kyd-journey-recent,.kyd-journey-visits) :where(p,li,small,label) {
+  color:inherit;
+}
+/* Form fields: explicit foreground, surface, border and placeholder colors. */
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  color:#292820 !important;
+  background-color:#fffdf9 !important;
+  border-color:#cbbda9 !important;
+  caret-color:#8b4939;
+}
+input::placeholder, textarea::placeholder {
+  color:#71685c !important; opacity:1 !important;
+}
+select option { color:#292820; background:#fffdf9; }
+label { color:#403a31; }
+/* Default buttons remain high-contrast; explicitly styled colored buttons keep their own palette. */
+button { -webkit-text-fill-color:currentColor; }
+button:disabled { opacity:.72; }
+a { color:#71392e; }
+a:hover { color:#54291f; }
+:where(.secondary,.tertiary,.ghost,.outline) { color:#403a31; }
+/* Keyboard focus must be visible on every interactive control. */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible {
+  outline:3px solid #a66a4e !important;
+  outline-offset:2px;
+}
+/* Navigation and filter labels: keep inactive states legible. */
+#kyotoTabBar button, .kyd-language-switch button,
+[data-kyd-tab], [data-kyd-lang] {
+  color:#51483d;
+}
+#kyotoTabBar button[aria-selected="true"],
+#kyotoTabBar button[aria-current="page"],
+[data-kyd-tab].is-active, [data-kyd-tab][aria-selected="true"] {
+  color:#71392e;
+}
+/* Leaflet controls and popups. */
+.leaflet-popup-content-wrapper,.leaflet-popup-tip {
+  background:#fffdf9; color:#292820;
+}
+.leaflet-popup-content { color:#292820; }
+.leaflet-popup-content :where(p,span,small,strong) { color:inherit; }
+/* Keep the vintage fortune paper readable. */
+.sake-fortune-card { color:#40362d; }
+.sake-fortune-card :where(.fortune-rank,.fortune-message,.fortune-detail,.fortune-mission,.fortune-footer) {
+  color:#514536;
+}
+@media (prefers-contrast:more) {
+  :root { --kyd-muted:#443d34; --muted:#443d34; }
+  input,select,textarea { border-width:2px !important; }
+}
+</style>
+
 </body>
 
 </html>
